@@ -1,0 +1,38 @@
+<!DOCTYPE html> <!---ensina navegador a exibir página html corretamente---->
+<html lang="en"> <!--ensina que é uma pagina web e identifica a lingua usada-->
+<head> <!--metadados: info sobre info-->
+    <meta charset="UTF-8"> <!--conjunto de caracteres-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--tamanho inicial da tela-->
+    <title> Catálogo de catálogos </title> <!--titulo da aba-->
+    <!--link rel="stylesheet" href="estilo.css"--> 
+</head>
+<body> <!--tudo o que aparece na tela-->
+    <div class = "card"> <!--container, caixa-->
+        <h1>olá</h1>
+        <h1 class="titulo1"> Gato</h1>
+        <img src="https://inovaveterinaria.com.br/wp-content/uploads/2015/04/gato-sem-raca-INOVA-1536x1024.jpg" alt="gatinho filhote lindo">
+        <p>Veja que lindo é este gato</p>
+    </div>
+    <div class="catalogo" id="vitrine-dinamica">
+    </div>
+
+    <script>
+        const vitrine = document.getElementById('vitrine-dinamica');
+        const gatos = JSON.parse(sessionStorage.getItem('lista')) || [];
+
+        // Para cada gato, criamos um card novo
+        gatos.forEach(gato => {
+        const card = `
+            <article class="card-gato">
+                <img src="${gato.capa}" alt="Capa">
+                <div class="card-gato-info">
+                    <h2>${gato.titulo}</h2>
+                    <p>${gato.sinopse}</p>
+                </div>
+            </article>
+        `;
+        vitrine.innerHTML += card;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Objetos</title>
+</head>
+<body>
+
+    <h2>Cadastrar</h2>
+    <form id="meuFormulario">
+        <input type="text" id="titulo" placeholder="Título" required>
+        <input type="url" id="imagem" placeholder="URL da imagem" required>
+        <textarea id="paragrafo" placeholder="Diga"></textarea>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <script>
+        //criar constante para guardar dados do (primeiro) form
+        //const form = document.querySelector('form');
+        const form = document.getElementById('meuFormulario')
+
+        //"ouvidor" de eventos
+        form.addEventListener('submit', (e) => {
+           e.preventDefault(); // Não deixa a página recarregar*
+
+        // Criando o objeto com os atributos que definimos
+            const novoGato = {
+                titulo: document.getElementById('titulo').value,
+                capa: document.getElementById('imagem').value,
+                sinopse: document.getElementById('paragrafo').value
+            };
+
+            // Salva na "memória" do navegador
+            const cardSalvos = JSON.parse(sessionStorage.getItem('lista')) || [];
+            cardSalvos.push(novoGato);
+            sessionStorage.setItem('lista', JSON.stringify(cardSalvos));
+
+            alert('Cadastrado com sucesso!');
+            window.location.href = 'index.html'; // Redireciona para a vitrine
+    });
+</script>
+</body>
+</html>
